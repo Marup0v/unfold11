@@ -1,0 +1,70 @@
+<div class="maqolalar-konteyner" style="margin-bottom: 30px;">
+    {% for maqola in maqolalar %}
+        <div style="border: 1px solid #4f46e5; background-color: #1e1b4b; color: #fff; padding: 20px; margin-bottom: 15px; border-radius: 8px;">
+            <h2 style="margin-top: 0; color: #818cf8;">{{ maqola.title }}</h2>
+            <p style="color: #c7d2fe; line-height: 1.6;">{{ maqola.content }}</p>
+        </div>
+    {% empty %}
+        <p style="color: #c7d2fe;">Hozircha hech qanday maqola topilmadi.</p>
+    {% endfor %}
+</div>
+
+<style>
+    .pagination-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 30px;
+        font-family: sans-serif;
+    }
+    .page-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        background-color: #312e81; /* To'q siyohrang fon */
+        color: #c7d2fe; /* Och siyohrang matn */
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.2s;
+        border: 1px solid #4f46e5;
+    }
+    .page-btn:hover {
+        background-color: #4338ca;
+        color: #fff;
+    }
+    .page-btn.active {
+        background-color: #4f46e5; /* Yorqin siyohrang faol tugma */
+        color: #fff;
+        border-color: #818cf8;
+    }
+    .page-dots {
+        color: #818cf8;
+        font-weight: bold;
+        padding: 0 5px;
+    }
+</style>
+
+<div class="pagination-container">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="page-btn">&lsaquo;</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+            <span class="page-btn active">{{ num }}</span>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}" class="page-btn">{{ num }}</a>
+        {% elif num == 1 or num == page_obj.paginator.num_pages %}
+            <a href="?page={{ num }}" class="page-btn">{{ num }}</a>
+        {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
+            <span class="page-dots">...</span>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="page-btn">&rsaquo;</a>
+    {% endif %}
+</div>

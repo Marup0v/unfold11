@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adabiyotlar Kutubxonasi</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans antialiased min-h-screen p-6">
+
+    <div class="max-w-4xl mx-auto space-y-6">
+        <h1 class="text-3xl font-bold text-indigo-400 mb-8 border-b border-gray-800 pb-4">Asarlar Ro'yxati</h1>
+
+        {% for maqola in maqolalar %}
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-xl hover:border-indigo-500/50 transition duration-300">
+                <h2 class="text-2xl font-bold text-indigo-400 mb-4">{{ maqola.title }}</h2>
+                
+                <div class="text-gray-300 leading-relaxed prose prose-invert max-w-none">
+                    {{ maqola.content|safe }}
+                </div>
+            </div>
+        {% empty %}
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center text-gray-500">
+                Hozircha hech qanday asar joylanmagan.
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
